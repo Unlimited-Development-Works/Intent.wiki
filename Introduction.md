@@ -8,14 +8,16 @@ Every value in an expression is either a cell or an atom. A cell is a pair of va
 
 ```
 # Querying expressions, is it a cell or an atom?
-type? [a, b]  => 1
-type? a       => 0
+kind? [a, b]  => 1
+kind? a       => 0
 
 # Basic Mathematics on signed integers
-math+ [a, b]  => (a + b)
-math+ a       => (a + 1)
 math- [a, b]  => (a - b)
 math- a       => (-a)
+math- [[a, b], c]       => [math- [a, c], math- [b, c]]
+math- [a, [b, c]]       => [math- [a, b], math- [a, c]]
+math- [[a, b], [c, d]]  => [math- [a, c], math- [b, d]]
+math= [[a, b], [c, d]]  => math= [math= [a, c], math= [b, d]]
 math= [a, a]  => 1
 math= [a, b]  => 0
 math= a       => Error
