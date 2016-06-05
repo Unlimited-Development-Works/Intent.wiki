@@ -23,24 +23,20 @@ math= [a, b]  => 0
 math= a       => Error
 
 # Cell addressing
-cell/ [a, b]  => a
-cell/ a       => a
-cell\ [a, b]  => b
-cell\ a       => a
+cell> [a, b]  => [b, a]
+cell> a       => a
 
 # Dispatching
-eval! [0, a]        => type? a
-eval! [1, [0, a]]   => math+ a
-eval! [1, [1, a]]   => math- a
-eval! [1, [2, a]]   => math= a
-eval! [2, [0, a]]   => cell/ a
-eval! [2, [1, a]]   => cell\ a
+eval! [0, a]    => kind? a
+eval! [1, a]]   => math- a
+eval! [2, a]]   => math= a
+eval! [3, a]]   => cell> a
 
 # Control Flow
-eval! [3, [a, [b, c]]  => eval! [ eval! [a, b], eval! [a, c] ]
-eval! [4, [0, [b, c]]] => b
-eval! [4, [1, [b, c]]] => c
+eval! [4, [a, [b, c]]  => eval! [ eval! [a, b], eval! [a, c] ]
+eval! [5, [0, [b, c]]] => b
+eval! [5, [1, [b, c]]] => c
 
 # Escape Hatch
-eval! [5, [a, b]]      => b
+eval! [6, [a, b]]      => b
 ```
